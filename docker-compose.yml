@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: bingo
+    container_name: bingo
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    volumes:
+      - ./boards:/app/data/boards
