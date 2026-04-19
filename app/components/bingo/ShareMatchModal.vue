@@ -1,16 +1,11 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
 
-const props = defineProps<{
-  boardId: string
-  matchId: string
-}>()
-
 const { copy, copied } = useClipboard()
 
-const url = computed(
-  () => `https://lunyaa.dev/bingo/${props.boardId}/${props.matchId}`,
-)
+const route = useRequestURL()
+
+const url = computed(() => route.toString())
 </script>
 
 <template>
@@ -21,10 +16,10 @@ const url = computed(
         <Qrcode :value="url" variant="pixelated" />
         <div class="mb-2 flex justify-center">
           <UButton
-            @click="copy(url)"
             :trailing-icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
             :color="copied ? 'success' : 'neutral'"
             variant="soft"
+            @click="copy(url)"
           >
             Copy URL
           </UButton>
