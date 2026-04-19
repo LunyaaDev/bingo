@@ -6,8 +6,6 @@ export default defineNuxtRouteMiddleware(async (to, _from) => {
     return
   }
 
-  console.log(to, username.value)
-
   if (to.path.startsWith('/auth')) {
     return
   }
