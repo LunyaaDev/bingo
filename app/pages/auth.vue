@@ -43,6 +43,5 @@ function onSubmit(payload: FormSubmitEvent<Schema>) {
         @submit="onSubmit"
       />
     </UPageCard>
-    {{ token }}
   </div>
 </template>

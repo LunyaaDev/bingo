@@ -30,8 +30,6 @@ onBeforeUnmount(() => sseClose())
       />
     </div>
 
-    <div class="flex justify-end"> <SseStatusBadge :status="sseStatus" /></div>
-
     <div class="text-center text-5xl h-12">
       <span v-if="bingoCount != 0" class="w-full">
         BINGO
@@ -49,6 +47,9 @@ onBeforeUnmount(() => sseClose())
     </div>
 
     <div class="pt-8">
+      <div class="flex justify-end">
+        <SseStatusBadge :status="sseStatus" />
+      </div>
       <div class="text-center text-3xl">Players:</div>
       <div v-for="player in players" :key="player.username" class="flex gap-4">
         <div class="basis-1/2 text-right">{{ player.username }}</div>
