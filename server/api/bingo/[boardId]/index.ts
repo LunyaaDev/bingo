@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
       board: {
         name: string
         hasFree: boolean
-        fields: { id: string; text: string }
+        fields: [{ id: string; text: string }]
       }
     }
     return json

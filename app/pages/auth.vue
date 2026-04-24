@@ -2,7 +2,7 @@
 import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
 import z from 'zod'
 
-const { token, username } = await useAuth()
+const { username } = await useAuth()
 const route = useRoute()
 const router = useRouter()
 
