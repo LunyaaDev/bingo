@@ -1,6 +1,6 @@
-import { H3Event } from '#imports'
+import type { H3Event } from 'h3'
 
-export const sseHandler = <T extends Object>(
+export const sseHandler = <T extends object>(
   event: H3Event,
   opts?: { onClose?: () => void },
 ) => {
